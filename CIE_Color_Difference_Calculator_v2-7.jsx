@@ -1062,23 +1062,13 @@ function changeRenderingIntent() {
         originalIntent = null;
     }
 
-    if (originalIntent !== null && originalIntent !== "absColorimetric") {
+    if (originalIntent !== null && originalIntent !== "absColorimetric" && app.activeDocument.mode === DocumentMode.CMYK) {
         var useAbsColorimetric = confirm(
             "This script can temporarily set the rendering intent to Absolute Colorimetric while it runs.\n\n" +
             "Current rendering intent: " + renderingIntentLabel(originalIntent) + "\n\n" +
             "Your original rendering intent will be restored automatically when the script is exited.\n\n" +
             "Set rendering intent to Absolute Colorimetric now?"
         );
-
-        if (useAbsColorimetric) {
-            try {
-                setRenderingIntent("absColorimetric");
-                intentChanged = true;
-            } catch (e) {
-                alert("Could not change the rendering intent:\n\n" + e);
-                intentChanged = false;
-            }
-        }
     }
 
     // ------------------------------------------------------------------------
