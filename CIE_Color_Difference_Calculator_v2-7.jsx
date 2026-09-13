@@ -868,7 +868,7 @@ function createAveragedTempDoc(sourceDoc) {
     } catch (e) {
         try {
             tempDoc.close(SaveOptions.DONOTSAVECHANGES);
-        } catch (cleanupError) { }
+        } catch (cleanupError) {}
         throw e;
     }
     return tempDoc;
@@ -1036,6 +1036,7 @@ var renderingIntentLabels = {
     "colorimetric": "Relative Colorimetric",
     "absColorimetric": "Absolute Colorimetric"
 };
+
 function renderingIntentLabel(intentString) {
     return renderingIntentLabels[intentString] || intentString;
 }
@@ -1062,7 +1063,7 @@ function changeRenderingIntent() {
         originalIntent = null;
     }
 
-    if (originalIntent !== null && originalIntent !== "absColorimetric" && app.activeDocument.mode === DocumentMode.CMYK) {
+    if (originalIntent !== null && originalIntent !== "absColorimetric" && app.documents.length > 0 && app.activeDocument.mode === DocumentMode.CMYK) {
         var useAbsColorimetric = confirm(
             "This script can temporarily set the rendering intent to Absolute Colorimetric while it runs.\n\n" +
             "Current rendering intent: " + renderingIntentLabel(originalIntent) + "\n\n" +
