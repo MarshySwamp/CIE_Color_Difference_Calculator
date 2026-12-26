@@ -1,4 +1,4 @@
-<img width="687" height="850" alt="CIE-Color-Difference-Calculator-v2_6" src="https://github.com/user-attachments/assets/0545ec33-e9b3-4f62-b99f-e77e6285ec39" />
+<img width="679" height="882" alt="Layer 2" src="https://github.com/user-attachments/assets/9de7601e-72fd-4867-ae17-d3189ce88b38" />
 
 Calculates the color difference (ΔE/dE/Delta E) between two sources, directly inside Photoshop.
 
