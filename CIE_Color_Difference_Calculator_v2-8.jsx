@@ -12,38 +12,43 @@
     https://community.adobe.com/t5/photoshop-ecosystem-discussions/how-does-photoshop-calculate-lab-values/m-p/15028840
 
     Changelog:
-    v1.0 - 10th December 2024: Private testing.
-    v1.1 - 10th December 2024: Initial public release, no GUI.
-    v1.2 - 31st May 2026:      Added (LCh) Lightness, Chroma & hue readings.
-    v1.3 - 1st June 2026:      Replaced the native alert with a ScriptUI dialog with copy to clipboard button.
-    v1.4 - 9th June 2026:      Added Delta L, a, b, C, h component breakdown & dE traffic light colouring.
-    v1.5 - 17th June 2026:     Added editable L, a, b floating value input fields for foreground and background, removed the
-                               traffic light colouring due to legibility issues.
-    v1.6 - 1st July 2026:      Combined the separate dE76/dE94/dE00 scripts into a single script with radio buttons to
-                               switch between the three formulas.
-    v1.7 - 1st July 2026:      Changed the colour source from the foreground/background swatches to Color Sampler 1 and
-                               Color Sampler 2 on the active document.
-    v1.8 - 1st July 2026:      Combined v1.6 and v1.7 into a single script. Added a checkbox to toggle between Foreground/Background
-                               and Color Sampler 1 and 2 as the colour source.
-    v1.9 - 3rd July 2026:      Minor GUI change, moved the "Enable manual entry" checkbox under the "Use Color Samplers" checkbox.
-    v1.10 - 5th July 2026:     Replaced the two source checkboxes with three radio buttons (Foreground/Background, Color Samplers and
-                               Manual Entry). The initial Foreground/Background Lab values are stored once and used to restore when
-                               switching back from samplers or manual entry.
-    v1.11 - 11th July 2026:    Minor GUI change, moved the Manual Entry input panel into the Color Source panel.
-    v2.0 - 12th July 2026:     Added range validation/clamping to the Manual Entry fields.
-    v2.1 - 13th July 2026:     Fixed a rounding display error in the results panel. Minor GUI changes.
-    v2.2 - 27th July 2026:     Swapped Delta L, a, b, C, h subtraction calculation order from reference/sample to sample/reference.
-    v2.3 - 31st July 2026:     Added a "Round values" checkbox (to 2 decimal places), when off the results are now truncated to 6
-                               decimal places. Checking the box restores the previous rounding behaviour. Minor GUI changes.
-    v2.4 - 31st July 2026:     Fixed a bug where a failed switch to Color Samplers (no document/not enough samplers) always reverted the
-                               radio button selection to Foreground/Background. It now restores the source that was previously active.
-    v2.5 - 31st July 2026:     Once the Manual Entry fields have been edited to no longer match the Foreground/Background values,
-                               those custom entries are now remembered and restored if the user switches back to Manual Entry, instead
-                               of being silently overwritten and lost. Minor GUI changes.
-    v2.6 - 26th August 2026:   As scripting can't access the eyedropper sample size (point sample vs. 3 x 3 etc.), I have added a checkbox
-                               to average out noise or small variations from the results of the color samplers.
-    v2.7 - 5th September 2026: Added a confirm dialog on launch offering to temporarily switch the color settings rendering intent to
-                               Absolute Colorimetric. The original rendering intent is automatically restored when the dialog is closed.
+    v1.0 - 10th December 2024:  Private testing.
+    v1.1 - 10th December 2024:  Initial public release, no GUI.
+    v1.2 - 31st May 2026:       Added (LCh) Lightness, Chroma & hue readings.
+    v1.3 - 1st June 2026:       Replaced the native alert with a ScriptUI dialog with copy to clipboard button.
+    v1.4 - 9th June 2026:       Added Delta L, a, b, C, h component breakdown & dE traffic light colouring.
+    v1.5 - 17th June 2026:      Added editable L, a, b floating value input fields for foreground and background, removed the
+                                traffic light colouring due to legibility issues.
+    v1.6 - 1st July 2026:       Combined the separate dE76/dE94/dE00 scripts into a single script with radio buttons to
+                                switch between the three formulas.
+    v1.7 - 1st July 2026:       Changed the colour source from the foreground/background swatches to Color Sampler 1 and
+                                Color Sampler 2 on the active document.
+    v1.8 - 1st July 2026:       Combined v1.6 and v1.7 into a single script. Added a checkbox to toggle between Foreground/Background
+                                and Color Sampler 1 and 2 as the colour source.
+    v1.9 - 3rd July 2026:       Minor GUI change, moved the "Enable manual entry" checkbox under the "Use Color Samplers" checkbox.
+    v1.10 - 5th July 2026:      Replaced the two source checkboxes with three radio buttons (Foreground/Background, Color Samplers and
+                                Manual Entry). The initial Foreground/Background Lab values are stored once and used to restore when
+                                switching back from samplers or manual entry.
+    v1.11 - 11th July 2026:     Minor GUI change, moved the Manual Entry input panel into the Color Source panel.
+    v2.0 - 12th July 2026:      Added range validation/clamping to the Manual Entry fields.
+    v2.1 - 13th July 2026:      Fixed a rounding display error in the results panel. Minor GUI changes.
+    v2.2 - 27th July 2026:      Swapped Delta L, a, b, C, h subtraction calculation order from reference/sample to sample/reference.
+    v2.3 - 31st July 2026:      Added a "Round values" checkbox (to 2 decimal places), when off the results are now truncated to 6
+                                decimal places. Checking the box restores the previous rounding behaviour. Minor GUI changes.
+    v2.4 - 31st July 2026:      Fixed a bug where a failed switch to Color Samplers (no document/not enough samplers) always reverted the
+                                radio button selection to Foreground/Background. It now restores the source that was previously active.
+    v2.5 - 31st July 2026:      Once the Manual Entry fields have been edited to no longer match the Foreground/Background values,
+                                those custom entries are now remembered and restored if the user switches back to Manual Entry, instead
+                                of being silently overwritten and lost. Minor GUI changes.
+    v2.6 - 26th August 2026:    As scripting can't access the eyedropper sample size (point sample vs. 3 x 3 etc.), I have added a checkbox
+                                to average out noise or small variations from the results of the color samplers.
+    v2.7 - 5th September 2026:  Added a confirm dialog on launch offering to temporarily switch the color settings rendering intent to
+                                Absolute Colorimetric. The original rendering intent is automatically restored when the dialog is closed.
+    v2.8 - 23rd December 2026:  Added a label to display the active color settings rendering intent. Fixed a bug in the 2.7 code when
+                                optionally changing the rendering intent. Replaced the native confirm() on launch with a ScriptUI dialog,
+                                using radio buttons to choose either Relative Colorimetric or Absolute Colorimetric rendering intent. The dialog
+                                only shows for CMYK documents when the intent isn't already Absolute Colorimetric.
+
 */
 
 #target photoshop
@@ -94,7 +99,7 @@ function main(restoreRenderingIntent) {
     // ------------------------------------------------------------------------
     // ScriptUI Dialog
     // ------------------------------------------------------------------------
-    var win = new Window("dialog", "CIE Color Difference Calculator (v2.7)");
+    var win = new Window("dialog", "CIE Color Difference Calculator (v2.8)");
     win.alignChildren = "fill";
     win.spacing = 12;
     win.margins = 12;
@@ -200,6 +205,20 @@ function main(restoreRenderingIntent) {
     var manTwoB = manTwoInputPanel.add("editnumber", undefined, initialBgLab[2]);
     manTwoB.preferredSize.width = 40;
     manTwoB.helpTip = "Manual Entry 2 b* (-128.00 to +127.00)";
+
+    // ------------------------------------------------------------------------
+    // v2.8
+    // Rendering intent bug fix
+    // Added a label at the bottom of the Color Source panel showing the rendering
+    // intent that is active in the color settings while the dialog is open
+    // ------------------------------------------------------------------------
+    var activeIntentLabel;
+    try {
+        activeIntentLabel = renderingIntentLabel(getRenderingIntent());
+    } catch (e) {
+        activeIntentLabel = "Unknown";
+    }
+    sourcePanel.add("statictext", undefined, "Active Rendering Intent: " + activeIntentLabel);
 
     // ------------------------------------------------------------------------
     // Results panel
@@ -1029,9 +1048,11 @@ function setRenderingIntent(intentString) {
 }
 
 // Friendly display names for the rendering intent stringIDs, used only in
-// the confirm dialog text below.
+// the rendering intent dialog and label.
 var renderingIntentLabels = {
     "perceptual": "Perceptual",
+    "image": "Perceptual",
+    "graphics": "Saturation",
     "saturation": "Saturation",
     "colorimetric": "Relative Colorimetric",
     "absColorimetric": "Absolute Colorimetric"
@@ -1041,14 +1062,57 @@ function renderingIntentLabel(intentString) {
     return renderingIntentLabels[intentString] || intentString;
 }
 
+// ------------------------------------------------------------------------
+// v2.8
+// ScriptUI dialog to choose the rendering intent used while the script runs.
+// Returns "colorimetric" (Relative) or "absColorimetric" (Absolute), or null
+// if the user chooses to keep the current setting.
+// ------------------------------------------------------------------------
+function chooseRenderingIntent(currentIntent) {
+    var dlg = new Window("dialog", "Rendering Intent");
+    dlg.alignChildren = "fill";
+    dlg.spacing = 12;
+    dlg.margins = 12;
+
+    dlg.add("statictext", undefined, "Current rendering intent: " + renderingIntentLabel(currentIntent));
+
+    // Radio buttons in the same container are mutually exclusive
+    var intentPanel = dlg.add("panel", undefined, "Use While the Script Is Running");
+    intentPanel.alignChildren = "left";
+    intentPanel.spacing = 12;
+    intentPanel.margins = 12;
+
+    var rbRelative = intentPanel.add("radiobutton", undefined, "Relative Colorimetric");
+    var rbAbsolute = intentPanel.add("radiobutton", undefined, "Absolute Colorimetric");
+    rbAbsolute.value = true;
+
+    dlg.add("statictext", undefined, "Your original setting is restored when the script exits.");
+
+    var buttons = dlg.add("group");
+    buttons.alignment = "right";
+    buttons.spacing = 12;
+    buttons.add("button", undefined, "Keep Current", {
+        name: "cancel"
+    });
+    buttons.add("button", undefined, "OK", {
+        name: "ok"
+    });
+
+    // show() returns 1 for OK, 2 for Keep Current or the Esc key
+    if (dlg.show() !== 1) {
+        return null;
+    }
+    return rbRelative.value ? "colorimetric" : "absColorimetric";
+}
+
 changeRenderingIntent();
 
 // ------------------------------------------------------------------------
 // v2.7
 // The changeRenderingIntent function captures the rendering intent that was
 // active before the script ran, then asks whether to temporarily switch it to
-// Absolute Colorimetric readings while the main() dialog is open. The original
-// rendering intent is restored when the main() dialog is exited.
+// Relative or Absolute Colorimetric while the main() dialog is open. The
+// original rendering intent is restored when the main() dialog is exited.
 // ------------------------------------------------------------------------
 function changeRenderingIntent() {
 
@@ -1063,13 +1127,10 @@ function changeRenderingIntent() {
         originalIntent = null;
     }
 
+    var selectedIntent = null;
+
     if (originalIntent !== null && originalIntent !== "absColorimetric" && app.documents.length > 0 && app.activeDocument.mode === DocumentMode.CMYK) {
-        var useAbsColorimetric = confirm(
-            "This script can temporarily set the rendering intent to Absolute Colorimetric while it runs.\n\n" +
-            "Current rendering intent: " + renderingIntentLabel(originalIntent) + "\n\n" +
-            "Your original rendering intent will be restored automatically when the script is exited.\n\n" +
-            "Set rendering intent to Absolute Colorimetric now?"
-        );
+        selectedIntent = chooseRenderingIntent(originalIntent);
     }
 
     // ------------------------------------------------------------------------
@@ -1087,6 +1148,19 @@ function changeRenderingIntent() {
             // Nothing more we can do if this fails.
         }
         intentChanged = false;
+    }
+
+    // ------------------------------------------------------------------------
+    // v2.8
+    // Rendering intent bug fix
+    // ------------------------------------------------------------------------
+    if (selectedIntent !== null && selectedIntent !== originalIntent) {
+        try {
+            setRenderingIntent(selectedIntent);
+            intentChanged = true;
+        } catch (e) {
+            alert("Could not change the rendering intent:\n\n" + e);
+        }
     }
 
     try {
